@@ -1,15 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7994441767978675" crossorigin="anonymous"></script>
-
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080b0a">
-<title>MovieCanvas</title>
-<link rel="icon" href="logo.png">
-
-<style>
+ <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7994441767978675"
+     crossorigin="anonymous"></script>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <meta name="theme-color" content="#080b0a">
+ <title>MovieCanvas</title>
+ <link rel="icon" href="logo.png">
+ <style>
 :root{
  --bg:#080b0a;
  --panel:#111715;
@@ -34,13 +33,13 @@ header{
  display:flex;
  align-items:center;
  justify-content:space-between;
- padding:7px 13px;
+ padding:8px 13px;
  background:#0c120f;
  border-bottom:1px solid #1d3026;
  position:sticky;
  top:0;
  z-index:50;
- min-height:100px;
+ min-height:98px;
 }
 .menu-btn{
  width:42px;
@@ -57,8 +56,8 @@ header{
  left:50%;
  transform:translateX(-50%);
  width:340px;
- max-width:calc(100% - 100px);
- height:88px;
+ max-width:calc(100% - 115px);
+ height:84px;
  object-fit:contain;
  object-position:center;
 }
@@ -80,8 +79,45 @@ header{
  display:flex;
  align-items:center;
  justify-content:space-between;
+ gap:10px;
 }
 .section-title span{color:var(--green);font-size:11px}
+
+.show-all-btn{
+ background:#17251d;
+ border:1px solid var(--green);
+ color:var(--green);
+ border-radius:6px;
+ padding:5px 10px;
+ font-size:11px;
+ font-weight:bold;
+ flex-shrink:0;
+}
+.show-all-btn:hover{
+ background:var(--green);
+ color:#06130c;
+}
+
+/* HORIZONTAL SLIDER FOR CATEGORIES */
+.row-slider{
+ display:flex;
+ gap:10px;
+ overflow-x:auto;
+ padding-bottom:8px;
+ scroll-snap-type:x mandatory;
+ scrollbar-width:none;
+}
+.row-slider::-webkit-scrollbar{display:none}
+.row-slider .movie-card{
+ flex:0 0 calc((100% - 20px) / 3);
+ min-width:105px;
+ scroll-snap-align:start;
+}
+@media(min-width:650px){
+ .row-slider .movie-card{
+  flex:0 0 calc((100% - 48px) / 4);
+ }
+}
 
 .trending{
  position:relative;
@@ -153,7 +189,9 @@ header{
  justify-content:center;
  overflow:hidden;
 }
-.adsterra-container iframe{max-width:100%}
+.adsterra-container iframe{
+ max-width:100%;
+}
 
 .filter-heading{
  font-size:12px;
@@ -305,11 +343,13 @@ header{
  padding:35px 10px;
  font-size:13px;
  grid-column:1/-1;
+ width:100%;
 }
 .pagination{
  display:flex;
  justify-content:center;
- gap:8px;
+ align-items:center;
+ gap:10px;
  margin:22px 0;
 }
 .pagination button{
@@ -318,6 +358,15 @@ header{
  border:1px solid #294536;
  padding:9px 14px;
  border-radius:6px;
+}
+.page-indicator{
+ background:#111715;
+ border:1px solid var(--green);
+ color:var(--green);
+ padding:8px 14px;
+ border-radius:6px;
+ font-size:12px;
+ font-weight:bold;
 }
 .bottom-nav{
  position:fixed;
@@ -367,6 +416,15 @@ footer a{
  background:#14251b;
  border:1px solid #315541;
  border-radius:8px;
+}
+.footer-copyright{
+ margin-top:18px;
+ padding-top:14px;
+ border-top:1px solid #17241d;
+ color:var(--green);
+ font-size:14px;
+ font-weight:bold;
+ line-height:1.6;
 }
 
 /* MENU DRAWER */
@@ -473,29 +531,56 @@ footer a{
  margin:auto;
  padding:14px;
 }
+
+/* CENTERED BOXED POSTER & BOXED INFO SECTIONS IN DETAILS */
+.details-poster-box{
+ background:#111715;
+ border:1px solid #294536;
+ border-radius:12px;
+ padding:12px;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ margin-bottom:14px;
+}
 .details-poster{
- width:100%;
- max-height:360px;
+ width:220px;
+ max-width:100%;
+ aspect-ratio:2/3;
+ height:auto;
+ max-height:none;
  object-fit:cover;
- object-position:center 25%;
+ object-position:center;
  border-radius:10px;
  background:#17211b;
+ box-shadow:0 8px 24px #0009;
+ display:block;
+}
+.detail-box-card{
+ background:#111715;
+ border:1px solid #294536;
+ border-radius:10px;
+ padding:14px;
+ margin:12px 0;
 }
 .details-title{
- font-size:25px;
- margin:14px 0 8px;
+ font-size:23px;
+ margin:0 0 8px;
+ text-align:center;
 }
 .details-meta{
  font-size:12px;
  color:var(--muted);
  line-height:1.9;
+ text-align:center;
 }
 .details-rating{color:#ffd45c;font-weight:bold}
 .details-tags{
  display:flex;
  flex-wrap:wrap;
+ justify-content:center;
  gap:7px;
- margin:13px 0;
+ margin:13px 0 4px;
 }
 .detail-tag{
  background:#17251d;
@@ -508,7 +593,7 @@ footer a{
 .details-heading{
  font-size:16px;
  color:var(--green);
- margin:22px 0 10px;
+ margin:18px 0 10px;
 }
 .details-description{
  font-size:13px;
@@ -534,8 +619,8 @@ footer a{
  background:#101713;
  border:1px solid #294536;
  border-radius:10px;
- padding:10px;
- margin-top:12px;
+ padding:12px;
+ margin-top:8px;
 }
 .player-screen{
  width:100%;
@@ -657,7 +742,7 @@ footer a{
 .view-count{
  font-size:11px;
  color:var(--muted);
- margin-top:18px;
+ margin-top:12px;
 }
 
 /* DOWNLOAD GATEWAY */
@@ -831,25 +916,20 @@ footer a{
  .card-title{font-size:14px}
  .filter-grid{grid-template-columns:repeat(7,minmax(0,1fr))}
  .details-container,.gateway-container{padding:22px}
- .details-poster{max-height:430px}
+ .details-poster{width:250px}
  .quality-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
  .more-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
  .scene-list{grid-template-columns:1fr 1fr}
 }
 @media(max-width:370px){
- .site-logo{
-  max-width:calc(100% - 100px);
-  height:76px;
- }
- header{min-height:90px}
+ .site-logo{max-width:calc(100% - 105px);height:70px}
+ header{min-height:84px}
  .menu-btn{width:36px;height:38px}
  .vip{font-size:9px;padding:6px 8px}
 }
 </style>
 </head>
-
 <body>
-
 <header>
  <button class="menu-btn" id="menuOpen" aria-label="Open menu">☰</button>
  <img src="logo.png" alt="MovieCanvas" class="site-logo">
@@ -972,9 +1052,93 @@ footer a{
  <div class="section-title" id="listHeading">Latest Released</div>
  <div class="movie-grid" id="movieGrid"></div>
 
- <div class="pagination">
+ <div class="pagination" id="paginationBox">
   <button id="prevPage">Previous</button>
+  <span class="page-indicator" id="pageNumberDisplay">Page 1</span>
   <button id="nextPage">Next</button>
+ </div>
+
+ <!-- HOME SLIDERS SECTION (UPCOMING + ALL REQUESTED CATEGORIES) -->
+ <div id="homeSlidersSection">
+  <div class="section-title">
+   <span>🎬 UPCOMING MOVIES</span>
+   <button class="show-all-btn" data-show-all="upcoming">Show All</button>
+  </div>
+  <div class="row-slider" id="slider-upcoming">
+   <div class="empty">Loading Upcoming Movies...</div>
+  </div>
+
+  <div class="section-title">
+   <span>TOP 10 THIS WEEK -🏆</span>
+   <button class="show-all-btn" data-show-all="top10">Show All</button>
+  </div>
+  <div class="row-slider" id="slider-top10">
+   <div class="empty">Loading...</div>
+  </div>
+
+  <div class="section-title">
+   <span>🔥 NEW and POPULAR</span>
+   <button class="show-all-btn" data-show-all="new_popular">Show All</button>
+  </div>
+  <div class="row-slider" id="slider-new_popular">
+   <div class="empty">Loading...</div>
+  </div>
+
+  <div class="section-title">
+   <span>🎥 MOVIES</span>
+   <button class="show-all-btn" data-show-all="movies">Show All</button>
+  </div>
+  <div class="row-slider" id="slider-movies">
+   <div class="empty">Loading...</div>
+  </div>
+
+  <div class="section-title">
+   <span>📺 SERIES and TV SHOW'S</span>
+   <button class="show-all-btn" data-show-all="series_tv">Show All</button>
+  </div>
+  <div class="row-slider" id="slider-series_tv">
+   <div class="empty">Loading...</div>
+  </div>
+
+  <div class="section-title">
+   <span>🎭 K-J-C DRAMA</span>
+   <button class="show-all-btn" data-show-all="kjc_drama">Show All</button>
+  </div>
+  <div class="row-slider" id="slider-kjc_drama">
+   <div class="empty">Loading...</div>
+  </div>
+
+  <div class="section-title">
+   <span>🇮🇳 SOUTH INDIAN</span>
+   <button class="show-all-btn" data-show-all="south_indian">Show All</button>
+  </div>
+  <div class="row-slider" id="slider-south_indian">
+   <div class="empty">Loading...</div>
+  </div>
+
+  <div class="section-title">
+   <span>🎌 ANIME ZONE</span>
+   <button class="show-all-btn" data-show-all="anime_zone">Show All</button>
+  </div>
+  <div class="row-slider" id="slider-anime_zone">
+   <div class="empty">Loading...</div>
+  </div>
+
+  <div class="section-title">
+   <span>🎨 ANIMATION</span>
+   <button class="show-all-btn" data-show-all="animation">Show All</button>
+  </div>
+  <div class="row-slider" id="slider-animation">
+   <div class="empty">Loading...</div>
+  </div>
+
+  <div class="section-title">
+   <span>🔞 18+ ADULTS</span>
+   <button class="show-all-btn" data-show-all="adults_18">Show All</button>
+  </div>
+  <div class="row-slider" id="slider-adults_18">
+   <div class="empty">Loading...</div>
+  </div>
  </div>
 </main>
 
@@ -984,12 +1148,16 @@ footer a{
   <button class="back-btn" id="backDetails">← Back</button>
   <strong>MovieCanvas Details</strong>
  </div>
-
  <div class="details-container">
-  <img class="details-poster" id="detailPoster" alt="Movie poster">
-  <h1 class="details-title" id="detailTitle"></h1>
-  <div class="details-meta" id="detailMeta"></div>
-  <div class="details-tags" id="detailTags"></div>
+  <div class="details-poster-box">
+   <img class="details-poster" id="detailPoster" alt="Movie poster">
+  </div>
+
+  <div class="detail-box-card">
+   <h1 class="details-title" id="detailTitle"></h1>
+   <div class="details-meta" id="detailMeta"></div>
+   <div class="details-tags" id="detailTags"></div>
+  </div>
 
   <div class="detail-actions">
    <button class="action-btn" id="detailFavourite">♡ Favourite</button>
@@ -1015,36 +1183,62 @@ footer a{
   </div>
 
   <h3 class="details-heading">📖 Storyline</h3>
-  <p class="details-description" id="detailOverview">
-   Loading storyline...
-  </p>
+  <div class="detail-box-card">
+   <p class="details-description" id="detailOverview">
+    Loading storyline...
+   </p>
+  </div>
 
   <h3 class="details-heading">🎞️ Movie Screenshots</h3>
-  <div class="scene-list" id="sceneList"></div>
+  <div class="detail-box-card">
+   <div class="scene-list" id="sceneList"></div>
+  </div>
 
   <h3 class="details-heading">▶ Watch Trailer</h3>
-  <div id="trailerArea">
+  <div class="detail-box-card" id="trailerArea">
    <p class="no-data">Loading trailer...</p>
   </div>
 
   <h3 class="details-heading">⬇ Download Options</h3>
-  <p class="loading-note">
-   Select a quality to open its Download Gateway.
-  </p>
-  <div class="quality-grid" id="qualityGrid"></div>
+  <div class="detail-box-card">
+   <p class="loading-note" style="margin-top:0;margin-bottom:10px">
+    Select a quality to open its Download Gateway.
+   </p>
+   <div class="quality-grid" id="qualityGrid"></div>
+  </div>
 
   <h3 class="details-heading">🎭 Cast / Actors</h3>
-  <div class="cast-list" id="castList"></div>
+  <div class="detail-box-card">
+   <div class="cast-list" id="castList"></div>
+  </div>
 
   <h3 class="details-heading">ℹ️ Details</h3>
-  <div class="details-description" id="extraDetails">
-   Details will appear here.
+  <div class="detail-box-card">
+   <div class="details-description" id="extraDetails">
+    Details will appear here.
+   </div>
   </div>
 
   <h3 class="details-heading">✨ More Movies & Series</h3>
-  <div class="more-grid" id="moreMovies"></div>
+  <div class="detail-box-card">
+   <div class="more-grid" id="moreMovies"></div>
+  </div>
 
-  <div class="view-count" id="detailViews">👁 Views: Loading...</div>
+  <div class="detail-box-card">
+   <div class="view-count" id="detailViews" style="margin-top:0">👁 Views: Loading...</div>
+  </div>
+ </div>
+</section>
+
+<!-- BOTTOM NAV DEDICATED PAGE VIEW (TRENDING / FAVOURITE / WATCH LATER) -->
+<section class="page-overlay" id="navListPage">
+ <div class="page-header">
+  <button class="back-btn" id="backNavList">← Back</button>
+  <strong id="navListHeaderTitle">MovieCanvas</strong>
+ </div>
+ <div class="details-container">
+  <div class="section-title" id="navListSubHeading">List</div>
+  <div class="movie-grid" id="navListGrid"></div>
  </div>
 </section>
 
@@ -1054,12 +1248,10 @@ footer a{
   <button class="back-btn" id="backGateway">← Back</button>
   <strong>Download Gateway</strong>
  </div>
-
  <div class="gateway-container">
   <h2 style="color:var(--green);font-size:20px">
    ⬇ Download Options
   </h2>
-
   <div class="gateway-movie">
    <img id="gatewayPoster" alt="Poster">
    <div>
@@ -1067,12 +1259,10 @@ footer a{
     <p id="gatewayMeta"></p>
    </div>
   </div>
-
   <h3 class="gateway-quality" id="gatewayQuality">
    Selected Quality
   </h3>
   <div class="provider-list" id="providerList"></div>
-
   <p class="gateway-help">
    Choose an available provider. Some providers may require an account
    or sign-in. If a provider says NOT AVAILABLE, a download link has
@@ -1087,7 +1277,6 @@ footer a{
   <button class="back-btn" id="backDonation">← Back</button>
   <strong>Support MovieCanvas</strong>
  </div>
-
  <div class="donation-container">
   <div class="donation-card">
    <div class="donation-icon">💚</div>
@@ -1096,7 +1285,6 @@ footer a{
     If you enjoy using MovieCanvas, you can support the project
     through bKash or Nagad. Your support helps us improve the website.
    </p>
-
    <div class="payment-option">
     <strong>💗 bKash</strong>
     <div class="payment-number">
@@ -1104,7 +1292,6 @@ footer a{
      <button class="copy-btn" data-copy="01618281457">COPY</button>
     </div>
    </div>
-
    <div class="payment-option">
     <strong>🟠 Nagad</strong>
     <div class="payment-number">
@@ -1112,7 +1299,6 @@ footer a{
      <button class="copy-btn" data-copy="01618281457">COPY</button>
     </div>
    </div>
-
    <p class="donation-warning">
     Please verify the recipient name and number in your payment
     app before sending. This page only displays the payment number;
@@ -1128,7 +1314,6 @@ footer a{
   <button class="back-btn" id="backLogin">← Back</button>
   <strong>Account Login</strong>
  </div>
-
  <div class="login-container">
   <div class="login-card">
    <div style="font-size:45px">👤</div>
@@ -1158,10 +1343,6 @@ footer a{
 </nav>
 
 <footer>
- <strong style="color:var(--green);font-size:16px">
-  MovieCanvas © 2026
- </strong>
- <br>
  Movie information and posters are provided by TMDB.
  <br>
  This product uses the TMDB API but is not endorsed or certified by TMDB.
@@ -1175,6 +1356,12 @@ footer a{
 
  <div class="footer-contact">
   যেকোনো সমস্যা বা মুভি রিকুয়েস্ট করতে পেইজে মেসেজ করুন, ধন্যবাদ!
+ </div>
+
+ <div class="footer-copyright">
+  MovieCanvas © 2026
+  <br>
+  All right reserved
  </div>
 </footer>
 
@@ -1193,11 +1380,47 @@ const PROVIDERS=[
  ["highSpeed","High Speed Download"]
 ];
 
+const SLIDER_CONFIG=[
+ {key:"upcoming",title:"🎬 UPCOMING MOVIES",fetch:p=>api(`/movie/upcoming?page=${p}`)},
+ {key:"top10",title:"TOP 10 THIS WEEK -🏆",fetch:p=>api(`/trending/all/week?page=${p}`)},
+ {key:"new_popular",title:"🔥 NEW and POPULAR",fetch:p=>api(`/discover/movie?sort_by=popularity.desc&page=${p}`)},
+ {key:"movies",title:"🎥 MOVIES",fetch:p=>api(`/discover/movie?sort_by=release_date.desc&release_date.lte=${todayStr()}&page=${p}`)},
+ {key:"series_tv",title:"📺 SERIES and TV SHOW'S",fetch:p=>api(`/tv/popular?page=${p}`)},
+ {key:"kjc_drama",title:"🎭 K-J-C DRAMA",fetch:async p=>{
+  const [ko,ja,zh]=await Promise.allSettled([
+   api(`/discover/tv?with_original_language=ko&sort_by=popularity.desc&page=${p}`),
+   api(`/discover/tv?with_original_language=ja&sort_by=popularity.desc&page=${p}`),
+   api(`/discover/tv?with_original_language=zh&sort_by=popularity.desc&page=${p}`)
+  ]);
+  const merged=[];
+  [ko,ja,zh].forEach(r=>{
+   if(r.status==="fulfilled")(r.value.results||[]).forEach(x=>merged.push({...x,media_type:"tv"}));
+  });
+  return {results:merged};
+ }},
+ {key:"south_indian",title:"🇮🇳 SOUTH INDIAN",fetch:async p=>{
+  const [ta,te,ml]=await Promise.allSettled([
+   api(`/discover/movie?with_original_language=ta&sort_by=popularity.desc&page=${p}`),
+   api(`/discover/movie?with_original_language=te&sort_by=popularity.desc&page=${p}`),
+   api(`/discover/movie?with_original_language=ml&sort_by=popularity.desc&page=${p}`)
+  ]);
+  const merged=[];
+  [ta,te,ml].forEach(r=>{
+   if(r.status==="fulfilled")(r.value.results||[]).forEach(x=>merged.push({...x,media_type:"movie"}));
+  });
+  return {results:merged};
+ }},
+ {key:"anime_zone",title:"🎌 ANIME ZONE",fetch:p=>api(`/discover/tv?with_genres=16&with_original_language=ja&sort_by=popularity.desc&page=${p}`)},
+ {key:"animation",title:"🎨 ANIMATION",fetch:p=>api(`/discover/movie?with_genres=16&sort_by=popularity.desc&page=${p}`)},
+ {key:"adults_18",title:"🔞 18+ ADULTS",fetch:p=>api(`/discover/movie?include_adult=true&sort_by=popularity.desc&page=${p}`)}
+];
+
 let movies=[],trendingMovies=[],currentPage=1,currentMovie=null;
 let currentLanguage="all",currentCategory="all",currentGenre="all";
 let currentQuick="trending",slideIndex=0,slideTimer=null;
 let currentLinks={},currentDetails={},currentServers=[],selectedQuality="";
 let movieCache=new Map();
+let sliderDataCache=new Map();
 let currentRequest=0;
 
 let favourites=JSON.parse(localStorage.getItem("mc_favourites")||"[]");
@@ -1208,6 +1431,21 @@ const grid=$("movieGrid");
 
 if(!history.state?.mcApp){
  history.replaceState({mcApp:true,page:"home"},"",location.href);
+}
+
+function todayStr(){
+ return new Date().toISOString().slice(0,10);
+}
+
+function isReleasedItem(m){
+ const d=m.release_date||m.first_air_date||"";
+ if(!d)return true;
+ return d<=todayStr();
+}
+
+function updatePageIndicator(){
+ $("pageNumberDisplay").textContent="Page "+currentPage;
+ $("prevPage").disabled=currentPage<=1;
 }
 
 /* API */
@@ -1273,7 +1511,7 @@ function showSimplePage(page){
  window.scrollTo(0,0);
 }
 function hideAllPages(){
- ["detailsPage","gatewayPage","donationPage","loginPage"].forEach(id=>{
+ ["detailsPage","gatewayPage","donationPage","loginPage","navListPage"].forEach(id=>{
   $(id).style.display="none";
  });
 }
@@ -1285,6 +1523,7 @@ $("menuHome").onclick=()=>{
  closeMenu();
  hideAllPages();
  document.body.style.overflow="";
+ setActiveBottomNav("home");
  window.scrollTo({top:0,behavior:"smooth"});
 };
 $("menuAbout").onclick=()=>{
@@ -1317,6 +1556,7 @@ document.querySelectorAll("[data-copy]").forEach(b=>{
 
 $("backDonation").onclick=goBackInApp;
 $("backLogin").onclick=goBackInApp;
+$("backNavList").onclick=goBackInApp;
 
 /* TRENDING */
 async function loadTrending(){
@@ -1381,44 +1621,121 @@ function startSlider(){
  },5000);
 }
 
-/* MOVIE CARDS */
-function renderMovies(list){
- grid.innerHTML="";
+/* CARD BUILDER */
+function createMovieCard(m){
+ const type=mediaType(m);
+ m.media_type=type;
+ movieCache.set(type+"-"+m.id,m);
+
+ const c=document.createElement("div");
+ c.className="movie-card";
+ c.innerHTML=`
+  <div class="poster-wrap">
+   <img loading="lazy" src="${esc(poster(m))}" alt="${esc(titleOf(m))}">
+   <span class="rating">★ ${Number(m.vote_average||0).toFixed(1)}</span>
+   <span class="audio-tag">${esc(languageName(m.original_language))}</span>
+  </div>
+  <div class="card-title">${esc(titleOf(m))}</div>
+  <div class="card-year">${yearOf(m)}</div>
+ `;
+ c.onclick=()=>openMovie(m);
+ return c;
+}
+
+/* MOVIE CARDS IN GRID */
+function renderMovies(list,targetGrid=grid){
+ targetGrid.innerHTML="";
  if(!list?.length){
-  grid.innerHTML='<div class="empty">No movies found.</div>';
+  targetGrid.innerHTML='<div class="empty">No movies found.</div>';
   return;
  }
-
  list.forEach(m=>{
-  movieCache.set(mediaType(m)+"-"+m.id,m);
-
-  const c=document.createElement("div");
-  c.className="movie-card";
-  c.innerHTML=`
-   <div class="poster-wrap">
-    <img loading="lazy" src="${esc(poster(m))}" alt="${esc(titleOf(m))}">
-    <span class="rating">★ ${Number(m.vote_average||0).toFixed(1)}</span>
-    <span class="audio-tag">${esc(languageName(m.original_language))}</span>
-   </div>
-   <div class="card-title">${esc(titleOf(m))}</div>
-   <div class="card-year">${yearOf(m)}</div>
-  `;
-  c.onclick=()=>openMovie(m);
-  grid.appendChild(c);
+  targetGrid.appendChild(createMovieCard(m));
  });
 }
 
+/* RENDER SLIDER ROW */
+function renderSliderRow(sliderId,list){
+ const box=$(sliderId);
+ if(!box)return;
+ box.innerHTML="";
+ if(!list?.length){
+  box.innerHTML='<div class="empty">No items found.</div>';
+  return;
+ }
+ list.forEach(m=>{
+  box.appendChild(createMovieCard(m));
+ });
+}
+
+/* LOAD ALL HOME SLIDERS */
+async function loadHomeSliders(){
+ await Promise.allSettled(SLIDER_CONFIG.map(async cfg=>{
+  try{
+   const d=await cfg.fetch(1);
+   const items=(d.results||[])
+    .filter(m=>m.poster_path)
+    .filter((m,idx,arr)=>arr.findIndex(x=>x.id===m.id && mediaType(x)===mediaType(m))===idx)
+    .slice(0,12);
+   sliderDataCache.set(cfg.key,items);
+   renderSliderRow("slider-"+cfg.key,items);
+  }catch{
+   renderSliderRow("slider-"+cfg.key,[]);
+  }
+ }));
+}
+
+/* SHOW ALL OVERLAY PAGE */
+async function openShowAll(key){
+ const cfg=SLIDER_CONFIG.find(x=>x.key===key);
+ if(!cfg)return;
+
+ history.pushState({mcApp:true,page:"showall",key},"",location.href);
+ hideAllPages();
+ $("navListPage").style.display="block";
+ document.body.style.overflow="hidden";
+ window.scrollTo(0,0);
+
+ $("navListHeaderTitle").textContent=cfg.title;
+ $("navListSubHeading").textContent=cfg.title+" • Full List";
+ $("navListGrid").innerHTML='<div class="empty">Loading full list...</div>';
+
+ let items=sliderDataCache.get(key)||[];
+ if(items.length<=12){
+  try{
+   const [p1,p2]=await Promise.allSettled([cfg.fetch(1),cfg.fetch(2)]);
+   const merged=[];
+   [p1,p2].forEach(r=>{
+    if(r.status==="fulfilled")(r.value.results||[]).forEach(x=>{
+     if(x.poster_path)merged.push(x);
+    });
+   });
+   const unique=[...new Map(merged.map(m=>[mediaType(m)+"-"+m.id,m])).values()];
+   if(unique.length)items=unique;
+  }catch{}
+ }
+ renderMovies(items,$("navListGrid"));
+}
+
+document.querySelectorAll("[data-show-all]").forEach(btn=>{
+ btn.onclick=()=>openShowAll(btn.dataset.showAll);
+});
+
+/* LATEST RELEASED (ONLY RELEASED MOVIES, K-J-C DRAMA, SERIES, TV SHOWS - NO UPCOMING) */
 async function loadLatestReleased(){
- $("listHeading").textContent="Latest Released • Hindi & K-Drama";
+ updatePageIndicator();
+ $("listHeading").textContent="Latest Released • Movies, Series & K-J-C Drama";
  grid.innerHTML='<div class="empty">Loading Latest Releases...</div>';
 
  const p=currentPage;
+ const today=todayStr();
  const paths=[
-  `/discover/movie?sort_by=release_date.desc&page=${p}`,
-  `/discover/movie?with_original_language=hi&sort_by=release_date.desc&page=${p}`,
-  `/discover/movie?with_original_language=hi&sort_by=release_date.desc&page=${p+1}`,
-  `/discover/tv?with_original_language=ko&sort_by=first_air_date.desc&page=${p}`,
-  `/discover/tv?with_original_language=ko&sort_by=first_air_date.desc&page=${p+1}`
+  `/discover/movie?sort_by=primary_release_date.desc&primary_release_date.lte=${today}&page=${p}`,
+  `/discover/movie?with_original_language=hi&sort_by=primary_release_date.desc&primary_release_date.lte=${today}&page=${p}`,
+  `/discover/tv?with_original_language=ko&sort_by=first_air_date.desc&first_air_date.lte=${today}&page=${p}`,
+  `/discover/tv?with_original_language=ja&sort_by=first_air_date.desc&first_air_date.lte=${today}&page=${p}`,
+  `/discover/tv?with_original_language=zh&sort_by=first_air_date.desc&first_air_date.lte=${today}&page=${p}`,
+  `/tv/on_the_air?page=${p}`
  ];
 
  const results=await Promise.allSettled(paths.map(x=>api(x)));
@@ -1427,8 +1744,10 @@ async function loadLatestReleased(){
  results.forEach((r,i)=>{
   if(r.status==="fulfilled"){
    (r.value.results||[]).forEach(m=>{
-    m.media_type=i>=3?"tv":"movie";
-    all.push(m);
+    m.media_type=i<=1?"movie":"tv";
+    if(isReleasedItem(m)){
+     all.push(m);
+    }
    });
   }
  });
@@ -1437,7 +1756,7 @@ async function loadLatestReleased(){
  all.forEach(m=>unique.set(m.media_type+"-"+m.id,m));
 
  movies=[...unique.values()]
-  .filter(m=>m.poster_path)
+  .filter(m=>m.poster_path && isReleasedItem(m))
   .sort((a,b)=>
    (b.release_date||b.first_air_date||"")
    .localeCompare(a.release_date||a.first_air_date||"")
@@ -1448,6 +1767,7 @@ async function loadLatestReleased(){
 }
 
 async function loadMovies(){
+ updatePageIndicator();
  const home=currentQuick==="trending"&&
   currentCategory==="all"&&
   currentLanguage==="all"&&
@@ -1606,7 +1926,7 @@ async function openMovie(movie,options={}){
  window.scrollTo(0,0);
 
  $("detailTitle").textContent=titleOf(movie);
- $("detailPoster").src=movie.backdrop_path?BACKDROP+movie.backdrop_path:poster(movie);
+ $("detailPoster").src=poster(movie);
  $("detailMeta").innerHTML=`
   <span class="details-rating">⭐ ${Number(movie.vote_average||0).toFixed(1)}/10</span>
   • ${yearOf(movie)} • ${type.toUpperCase()}
@@ -1645,8 +1965,7 @@ async function openMovie(movie,options={}){
   $("detailTitle").textContent=titleOf(d);
   $("detailOverview").textContent=d.overview||"No storyline available from TMDB.";
 
-  $("detailPoster").src=d.backdrop_path
-   ?BACKDROP+d.backdrop_path:poster(d);
+  $("detailPoster").src=poster(d.poster_path?d:movie);
 
   const genres=(d.genres||[]).map(g=>g.name);
 
@@ -1972,10 +2291,8 @@ function renderGateway(quality){
   $("providerList").appendChild(b);
  });
 
- $("detailsPage").style.display="none";
+ hideAllPages();
  $("gatewayPage").style.display="block";
- $("donationPage").style.display="none";
- $("loginPage").style.display="none";
  document.body.style.overflow="hidden";
  window.scrollTo(0,0);
 }
@@ -2096,6 +2413,7 @@ function closeDetails(){
  currentLinks={};
  currentServers=[];
  currentRequest++;
+ setActiveBottomNav("home");
 }
 
 async function restoreHistoryState(state){
@@ -2108,6 +2426,26 @@ async function restoreHistoryState(state){
   hideAllPages();
   $(state.page+"Page").style.display="block";
   document.body.style.overflow="hidden";
+  return;
+ }
+
+ if(state.page==="navlist"){
+  hideAllPages();
+  $("navListPage").style.display="block";
+  document.body.style.overflow="hidden";
+  return;
+ }
+
+ if(state.page==="showall"&&state.key){
+  const cfg=SLIDER_CONFIG.find(x=>x.key===state.key);
+  hideAllPages();
+  $("navListPage").style.display="block";
+  document.body.style.overflow="hidden";
+  if(cfg){
+   $("navListHeaderTitle").textContent=cfg.title;
+   $("navListSubHeading").textContent=cfg.title+" • Full List";
+   renderMovies(sliderDataCache.get(state.key)||[],$("navListGrid"));
+  }
   return;
  }
 
@@ -2140,10 +2478,7 @@ async function restoreHistoryState(state){
  if(!currentMovie||String(currentMovie.id)!==id){
   await openMovie(movie,{pushHistory:false});
  }else{
-  $("detailsPage").style.display="block";
-  $("gatewayPage").style.display="none";
-  $("donationPage").style.display="none";
-  $("loginPage").style.display="none";
+  hideAllPages();
   document.body.style.overflow="hidden";
  }
 
@@ -2168,7 +2503,8 @@ window.addEventListener("keydown",e=>{
    $("gatewayPage").style.display==="block"||
    $("detailsPage").style.display==="block"||
    $("donationPage").style.display==="block"||
-   $("loginPage").style.display==="block"
+   $("loginPage").style.display==="block"||
+   $("navListPage").style.display==="block"
   ){
    goBackInApp();
   }
@@ -2180,7 +2516,7 @@ async function getSavedMovies(ids){
  const out=[];
 
  for(const id of ids){
-  let found=[...movies,...trendingMovies]
+  let found=[...movies,...trendingMovies,...movieCache.values()]
    .find(m=>String(m.id)===String(id));
 
   if(found){
@@ -2198,26 +2534,22 @@ async function getSavedMovies(ids){
  return out;
 }
 
-/* BOTTOM NAV */
+function setActiveBottomNav(navName){
+ document.querySelectorAll(".bottom-nav button")
+  .forEach(x=>x.classList.toggle("active",x.dataset.nav===navName));
+}
+
+/* BOTTOM NAV - DEDICATED PAGE FOR TRENDING, FAVOURITE, WATCH LATER */
 document.querySelectorAll(".bottom-nav button").forEach(b=>{
  b.onclick=async()=>{
-  if(
-   $("detailsPage").style.display==="block"||
-   $("gatewayPage").style.display==="block"||
-   $("donationPage").style.display==="block"||
-   $("loginPage").style.display==="block"
-  ){
-   goBackInApp();
-  }
-
-  document.querySelectorAll(".bottom-nav button")
-   .forEach(x=>x.classList.remove("active"));
-
-  b.classList.add("active");
-
   const n=b.dataset.nav;
+  setActiveBottomNav(n);
 
-  if(n==="home"||n==="trending"){
+  if(n==="home"){
+   hideAllPages();
+   document.body.style.overflow="";
+   stopPlayer();
+
    currentQuick="trending";
    currentCategory="all";
    currentLanguage="all";
@@ -2236,18 +2568,35 @@ document.querySelectorAll(".bottom-nav button").forEach(b=>{
    document.querySelector('[data-quick="trending"]').classList.add("active");
 
    loadMovies();
-  }else{
-   $("listHeading").textContent=
-    n==="favourites"?"My Favourites":"Watch Later";
-
-   grid.innerHTML='<div class="empty">Loading...</div>';
-
-   renderMovies(await getSavedMovies(
-    n==="favourites"?favourites:watchLater
-   ));
+   window.scrollTo({top:0,behavior:"smooth"});
+   return;
   }
 
-  window.scrollTo({top:0,behavior:"smooth"});
+  history.pushState({mcApp:true,page:"navlist",nav:n},"",location.href);
+  hideAllPages();
+  $("navListPage").style.display="block";
+  document.body.style.overflow="hidden";
+  window.scrollTo(0,0);
+
+  if(n==="trending"){
+   $("navListHeaderTitle").textContent="🔥 Trending Movies";
+   $("navListSubHeading").textContent="🔥 Trending Now • Full List";
+   $("navListGrid").innerHTML='<div class="empty">Loading Trending...</div>';
+   if(!trendingMovies.length){
+    try{
+     const d=await api("/trending/movie/week");
+     trendingMovies=d.results||[];
+    }catch{}
+   }
+   renderMovies(trendingMovies,$("navListGrid"));
+  }else{
+   const heading=n==="favourites"?"♥ My Favourites":"＋ Watch Later";
+   $("navListHeaderTitle").textContent=heading;
+   $("navListSubHeading").textContent=heading;
+   $("navListGrid").innerHTML='<div class="empty">Loading...</div>';
+   const list=await getSavedMovies(n==="favourites"?favourites:watchLater);
+   renderMovies(list,$("navListGrid"));
+  }
  };
 });
 
@@ -2267,9 +2616,10 @@ $("nextPage").onclick=()=>{
 };
 
 /* START */
+updatePageIndicator();
 loadTrending();
 loadMovies();
+loadHomeSliders();
 </script>
-
 </body>
-   </html>
+ </html>
